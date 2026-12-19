@@ -1,5 +1,5 @@
 # Managed by repo-kit: `rk sync` rewrites this file. Change .repo-kit.toml or repo-kit, not this file.
-# The checks every PR must pass: pr-checks / commits, pr-title and managed-files. See repo-kit's
+# The checks every PR must pass: pr-checks / commits, pr-title, managed-files and zizmor. See repo-kit's
 # docs/checks-and-release.md.
 name: pr-checks
 
@@ -19,6 +19,6 @@ jobs:
   pr-checks:
     permissions:
       contents: read
-    uses: GreenMachine582/repo-kit/.github/workflows/pr-checks.yml@5910d0e79d430a93401fea500d0e57691ac1c47c # v0.4.0
+    uses: GreenMachine582/repo-kit/.github/workflows/pr-checks.yml@ef35a9528557b5881d3de729ab0173c854be815f # v0.8.0
     with:
-      ref: 5910d0e79d430a93401fea500d0e57691ac1c47c
+      ref: ef35a9528557b5881d3de729ab0173c854be815f
