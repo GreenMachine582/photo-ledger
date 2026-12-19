@@ -7,7 +7,7 @@ name: update-prs
 on:
   # Safe use of workflow_run: nothing from the trigger run (code, artifacts, branch names in a shell) reaches
   # this run; the pre-check passes the branch to jq and gh through env only.
-  workflow_run: # zizmor: ignore[dangerous-triggers]
+  workflow_run: # zizmor: ignore[dangerous-triggers] -- nothing from the trigger run reaches this one (see above)
     workflows: [update-prs trigger]
     types: [completed]
   # Dispatch it from the default branch: the environment refuses a run from any other.
@@ -28,9 +28,9 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: GreenMachine582/repo-kit/.github/workflows/update-prs.yml@5910d0e79d430a93401fea500d0e57691ac1c47c # v0.4.0
+    uses: GreenMachine582/repo-kit/.github/workflows/update-prs.yml@ef35a9528557b5881d3de729ab0173c854be815f # v0.8.0
     with:
-      ref: 5910d0e79d430a93401fea500d0e57691ac1c47c
+      ref: ef35a9528557b5881d3de729ab0173c854be815f
       client-id: ${{ vars.GTH_PR_BOT_CLIENT_ID }}
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
       trigger-event: ${{ github.event.workflow_run.event || github.event_name }}
